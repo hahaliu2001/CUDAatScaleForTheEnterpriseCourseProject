@@ -34,18 +34,27 @@
 # Define the compiler and flags
 NVCC = /usr/local/cuda/bin/nvcc
 CXX = g++
-CXXFLAGS = -std=c++11 -I/usr/local/cuda/include -Iinclude
+CXXFLAGS = -std=c++17 -I/usr/local/cuda/include -Iinclude
 LDFLAGS = -L/usr/local/cuda/lib64 -lcudart -lnppc -lnppial -lnppicc -lnppidei -lnppif -lnppig -lnppim -lnppist -lnppisu -lnppitc
+
+LDLIBS = -lnppisu_static -lnppif_static -lnppc_static -lculibos -lfreeimage  -lculibos -lcudart -lnppif_static
 
 # Define directories
 SRC_DIR = src
 BIN_DIR = bin
 DATA_DIR = data
+OUT_DATA_DIR = outdata
 LIB_DIR = lib
 
+INCLUDES  := -I./Common
+INCLUDES += -I./Common/UtilNPP
+INCLUDES += -I/usr/include 
+
+CXXFLAGS += $(INCLUDES)
+
 # Define source files and target executable
-SRC = $(SRC_DIR)/imageRotationNPP.cpp
-TARGET = $(BIN_DIR)/imageRotationNPP
+SRC = $(SRC_DIR)/cannyEdgeDetectorNPP.cpp
+TARGET = $(BIN_DIR)/cannyEdgeDetectionNPP
 
 # Define the default rule
 all: $(TARGET)
@@ -53,11 +62,11 @@ all: $(TARGET)
 # Rule for building the target executable
 $(TARGET): $(SRC)
 	mkdir -p $(BIN_DIR)
-	$(NVCC) $(CXXFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
+	$(NVCC) $(CXXFLAGS)  $(SRC) -o $(TARGET) $(LDFLAGS) $(LDLIBS)
 
 # Rule for running the application
 run: $(TARGET)
-	./$(TARGET) --input $(DATA_DIR)/Lena.png --output $(DATA_DIR)/Lena_rotated.png
+	./$(TARGET) 
 
 # Clean up
 clean:

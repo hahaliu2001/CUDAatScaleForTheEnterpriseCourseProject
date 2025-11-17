@@ -1,0 +1,22 @@
+./bin/cannyEdgeDetectionNPP 
+./bin/cannyEdgeDetectionNPP Starting...
+
+GPU Device 0: "Blackwell" with compute capability 12.0
+
+cudaSetDevice GPU0 = NVIDIA GeForce RTX 5070
+NPP Library Version 13.0.1
+CUDA Driver  Version: 13.0
+CUDA Runtime Version: 13.0
+
+cannyEdgeDetectionNPP opened: <data/ref_orig.pgm> successfully!
+Saved image: out_data/data/ref_orig_cannyEdgeDetection.pgm
+cannyEdgeDetectionNPP opened: <data/teapot512.pgm> successfully!
+Saved image: out_data/data/teapot512_cannyEdgeDetection.pgm
+cannyEdgeDetectionNPP opened: <data/baboon.ascii.pgm> successfully!
+Saved image: out_data/data/baboon.ascii_cannyEdgeDetection.pgm
+cannyEdgeDetectionNPP opened: <data/baboon.png> successfully!
+Saved image: out_data/data/baboon_cannyEdgeDetection.pgm
+cannyEdgeDetectionNPP opened: <data/barbara.ascii.pgm> successfully!
+Saved image: out_data/data/barbara.ascii_cannyEdgeDetection.pgm
+cannyEdgeDetectionNPP opened: <data/apollonian_gasket.ascii.pgm> successfully!
+Saved image: out_data/data/apollonian_gasket.ascii_cannyEdgeDetection.pgm
